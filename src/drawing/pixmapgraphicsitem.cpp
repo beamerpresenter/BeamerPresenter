@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later OR AGPL-3.0-or-later
 
 #include "src/drawing/pixmapgraphicsitem.h"
-#include "src/preferences.h"
 
 #include <QPainter>
 #include <QStyleOptionGraphicsItem>
@@ -14,6 +13,7 @@
 #include <utility>
 
 #include "src/log.h"
+#include "src/preferences.h"
 
 constexpr int RANDOM_INT = 42;
 

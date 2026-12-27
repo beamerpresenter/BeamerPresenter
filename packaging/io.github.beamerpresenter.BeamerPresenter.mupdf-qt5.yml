@@ -1,7 +1,7 @@
 app-id: io.github.beamerpresenter.BeamerPresenter.mupdf
 branch: master
 runtime: org.kde.Platform
-runtime-version: 5.15-24.08
+runtime-version: 5.15-25.08
 sdk: org.kde.Sdk
 command: beamerpresenter
 build-options:
@@ -35,8 +35,8 @@ modules:
         XCFLAGS: ' -DTOFU -DTOFU_CJK -DTOFU_SIL -DFZ_ENABLE_JS=0'
     sources:
     - type: archive
-      url: https://mupdf.com/downloads/archive/mupdf-1.27.2-source.tar.lz
-      sha256: 35049dcd0b1a541be2cca1eb4bbd6b41a51e0ed44799333b7bde4528461e2848
+      url: https://casper.mupdf.com/downloads/archive/mupdf-1.28.7-source.tar.lz
+      sha256: 4e6c9868a88b38156b34911bfbc41fff752cdfa9efa4107210b7f93a5cb9e221
     cleanup:
       - '*'
   - name: beamerpresenter

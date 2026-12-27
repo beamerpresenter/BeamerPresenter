@@ -1,0 +1,58 @@
+name: "Package for Ubuntu 26.04"
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 4
+
+jobs:
+  generic:
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { QT_VERSION_MAJOR: 5, BACKEND: mupdf }
+          - { QT_VERSION_MAJOR: 5, BACKEND: poppler }
+          - { QT_VERSION_MAJOR: 5, BACKEND: qtpdf }
+          - { QT_VERSION_MAJOR: 6, BACKEND: mupdf }
+          - { QT_VERSION_MAJOR: 6, BACKEND: poppler }
+          - { QT_VERSION_MAJOR: 6, BACKEND: qtpdf }
+    name: build+package Qt${{ matrix.QT_VERSION_MAJOR }} ${{ matrix.BACKEND }}
+    env:
+      QT_VERSION_MAJOR: ${{ matrix.QT_VERSION_MAJOR }}
+      BACKEND: ${{ matrix.BACKEND }}
+      PACKAGE: beamerpresenter-${{ matrix.BACKEND }}-qt${{ matrix.QT_VERSION_MAJOR}}-resolute-x86_64.deb
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Run build script
+      run: |
+        sudo apt-get update -y
+        bash packaging/ubuntu2604.sh
+
+    - name: Rename package
+      run: |
+        mv beamerpresenter-${{ matrix.BACKEND }}-qt${{ matrix.QT_VERSION_MAJOR}}-x86_64.deb ${{ env.PACKAGE }}
+
+    - name: Archive package
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ env.PACKAGE }}
+        path: ${{ env.PACKAGE }}
+
+    - name: Release
+      uses: softprops/action-gh-release@v3
+      if: startsWith(github.ref, 'refs/tags/')
+      with:
+        files: ${{ env.PACKAGE }}
+        draft: true
+        token: ${{ secrets.GITHUB_TOKEN }}

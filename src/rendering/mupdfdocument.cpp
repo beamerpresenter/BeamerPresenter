@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2023 Valentin Bruch <software@vbruch.eu>
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+#include "src/rendering/mupdfdocument.h"
+
 #include <QByteArray>
 #include <QFileInfo>
 #include <QInputDialog>
@@ -17,7 +19,6 @@
 #include "src/config.h"
 #include "src/log.h"
 #include "src/preferences.h"
-#include "src/rendering/mupdfdocument.h"
 
 #ifndef FZ_VERSION_MAJOR
 #define FZ_VERSION_MAJOR 0

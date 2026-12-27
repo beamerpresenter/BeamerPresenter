@@ -38,8 +38,8 @@ modules:
     - "/bin"
     sources:
     - type: archive
-      url: https://poppler.freedesktop.org/poppler-26.04.0.tar.xz
-      sha256: b0955163114af96bc0106f68cb24daf973a629462453d8b82775f81b0d4e0693
+      url: https://poppler.freedesktop.org/poppler-26.12.0.tar.xz
+      sha256: 1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024
   - name: beamerpresenter
     buildsystem: cmake-ninja
     config-opts:

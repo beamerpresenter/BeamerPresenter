@@ -80,7 +80,7 @@ class SlideScene : public QGraphicsScene
     Default = 0xff,
   };
   Q_DECLARE_FLAGS(SlideFlags, SlideFlag);
-  Q_FLAGS(SlideFlags);
+  Q_FLAG(SlideFlags);
 
  private:
   /// settings for this slide scene.

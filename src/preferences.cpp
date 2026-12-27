@@ -307,8 +307,7 @@ void Preferences::loadSettings()
       debug_level |= string_to_debug_flag(flag);
   }
 #endif
-  if (settings.value("log", false).toBool())
-    global_flags |= LogSlideChanges;
+  if (settings.value("log", false).toBool()) global_flags |= LogSlideChanges;
   if (settings.value("automatic slide changes", true).toBool())
     global_flags |= AutoSlideChanges;
   else

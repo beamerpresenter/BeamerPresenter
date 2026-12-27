@@ -24,6 +24,7 @@
  */
 class MediaAnnotation
 {
+
  public:
   /// Subclass type for abstract class MediaAnnotation
   enum Type {
@@ -53,7 +54,6 @@ class MediaAnnotation
     Mute = 1 << 7,
   };
   Q_DECLARE_FLAGS(MediaFlags, MediaFlag);
-  Q_FLAGS(MediaFlags);
 
   /// Play modes of media
   enum Mode {

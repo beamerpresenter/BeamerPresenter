@@ -23,8 +23,8 @@ else
 fi
 
 if [[ "$BACKEND" == mupdf ]]; then
+    sudo apt install libmupdf-dev
     cmake \
-        sudo apt install libmupdf-dev
         -B "$BUILD_DIR" \
         -DCMAKE_BUILD_TYPE='Release' \
         -DUBUNTU_VERSION="26.04" \
